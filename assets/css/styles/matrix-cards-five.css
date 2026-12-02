@@ -34,4 +34,21 @@
     .wp-block-group.is-style-matrix-cards-five.is-layout-grid > * {
         grid-column: 1 / -1 !important;
     }
+
+    /*
+     * Once stacked, every tile gets the same 16:9 image so heights match.
+     * Double-width tiles (e.g. Party Houses) have no aspect ratio of their own
+     * and would otherwise fall back to the image's natural shape. The
+     * !important overrides the per-image inline aspect-ratio set in the editor.
+     */
+    .wp-block-group.is-style-matrix-cards-five.is-layout-grid .wp-block-image {
+        flex: 0 0 auto;
+        width: 100%;
+    }
+
+    .wp-block-group.is-style-matrix-cards-five.is-layout-grid .wp-block-image img {
+        aspect-ratio: 16 / 9 !important;
+        height: auto !important;
+        object-fit: cover !important;
+    }
 }
